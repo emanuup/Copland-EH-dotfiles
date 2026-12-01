@@ -1,0 +1,17 @@
+# Crea un perfil de Monitor que quieras en este directorio
+
+# Crea un nombre de archivo único, por ejemplo Mirror, Oficina, Escala, etc.
+
+# Consejo: Puedes crear fácilmente un perfil usando nwg-displays
+
+# después de crear un perfil usando nwg-displays, copia el archivo ~/.config/hypr/monitors.conf a este directorio con un nombre único
+
+
+# se sugiere no llamarlo default
+
+# Nota, después de seleccionar el perfil deseado mediante Rofi (SUPER SHIFT E), el contenido anterior de ~/.config/hypr/monitors.conf será respaldado y nombrado como Previous_Profile.conf
+
+# El perfil de monitor debería cargarse automáticamente una vez seleccionado por el menú Rofi de KooL Rofi Settings, a menos que hayas desactivado la función de recarga automática en los ajustes de Hyprland.
+
+# Sin embargo, si no carga, por favor cierra sesión y vuelve a iniciarla. Esto parece ocurrir si estás usando un Entorno Virtual.
+
