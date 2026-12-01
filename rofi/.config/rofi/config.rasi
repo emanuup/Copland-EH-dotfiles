@@ -1,0 +1,20 @@
+
+/* - Configuración por defecto
+* Todos los temas principales están en ~/.config/rofi/themes/
+* Si quieres editar la config, edita ahí, NO aquí
+* Para cargar un nuevo tema, edita manualmente la ruta abajo
+* o elige el tema con el selector de temas de Rofi
+* Forma alternativa (preferida) por Ja:
+* Super+Ctrl+R — elegir estilo
+* Super+Ctrl+Shift+R — selector modificado
+* TIPS
+* Si editaste una config, renómbrala con un nombre único.
+* Durante las actualizaciones, el contenido de
+* ~/.config/rofi/themes/ será reemplazado. */
+
+/* ---- Fuentes globales de Rofi ---- */
+@import "~/.config/rofi/0-shared-fonts.rasi"
+
+/* Tema principal — puedes cambiarlo manualmente aquí
+* o usar el selector de temas con Super+Ctrl+R */
+@theme "~/.config/rofi/themes/saint-rofi.rasi"

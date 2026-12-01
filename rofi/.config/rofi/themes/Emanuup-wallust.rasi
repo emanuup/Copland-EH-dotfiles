@@ -1,0 +1,80 @@
+/* 🔗 GitHub: [@emanuup](https://github.com/emanuup) */
+/* Lanzador de aplicaciones: colores de wallust (cambian con el wallpaper) */
+@import "~/.config/rofi/wallust/colors-rofi.rasi"
+
+configuration {
+  modi: "drun,filebrowser,window,run";
+  show-icons: true;
+  drun-display-format: "{name}";
+  font: "JetBrainsMono Mono ExtraBold 12";
+  icon-theme: "Tela-circle-dracula";
+}
+
+window {
+  height: 27em;
+  width: 34em;
+  location: center;
+  anchor: center;
+  border: 1px;
+  border-color: @color9;
+  border-radius: 0.75em;
+  background-color: @normal-background;
+}
+
+mainbox {
+  spacing: 0em;
+  padding: 0em;
+  children: [ "inputbar", "listview" ];
+  background-color: @normal-background;
+  border-radius: 0.75em;
+}
+
+inputbar {
+  padding: 0.8em 1.5em;
+  children: [ "entry" ];
+  background-color: @color0;
+  border-radius: 0.75em 0.75em 0em 0em;
+}
+
+entry {
+  background-color: transparent;
+  text-color: @normal-foreground;
+  placeholder: "Buscar...";
+  placeholder-color: @color8;
+}
+
+listview {
+  padding: 0.5em;
+  columns: 1;
+  lines: 6;
+  cycle: true;
+  dynamic: true;
+  scrollbar: false;
+  background-color: transparent;
+}
+
+element {
+  spacing: 0.8em;
+  padding: 0.5em 0.5em 0.5em 1.5em;
+  cursor: pointer;
+  background-color: transparent;
+  text-color: @normal-foreground;
+}
+
+element selected.normal {
+  background-color: @selected-normal-background;
+  text-color: @selected-normal-foreground;
+  border-radius: 0.75em;
+}
+
+element-icon {
+  size: 2.6em;
+  background-color: transparent;
+}
+
+element-text {
+  vertical-align: 0.5;
+  horizontal-align: 0.0;
+  background-color: transparent;
+  text-color: inherit;
+}

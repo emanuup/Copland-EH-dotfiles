@@ -1,0 +1,69 @@
+* {
+  font: "JetBrains Mono Nerd Font 9";
+  background-color: #1e1e2e;
+  text-color: #eff1f5;
+}
+window {
+  width: 100%;
+  height: 40%;
+  location: center;
+  anchor: center;
+  border-radius: 12px;
+  border: 1px;
+  border-color: #6c7086;
+  background-color: #1e1e2e;
+}
+mainbox {
+  spacing: 0px;
+  padding: 10px;
+  background-color: #1e1e2e;
+  children: [ "inputbar", "listview" ];
+}
+inputbar {
+  padding: 8px 12px;
+  margin: 0px 0px 10px 0px;
+  background-color: #313244;
+  border-radius: 8px;
+  children: [ "entry" ];
+}
+entry {
+  background-color: transparent;
+  text-color: #eff1f5;
+  placeholder: "Buscar wallpaper...";
+  placeholder-color: #6c7086;
+}
+listview {
+  columns: 6;
+  lines: 1;
+  spacing: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: #1e1e2e;
+  fixed-columns: true;
+  fixed-height: true;
+  dynamic: false;
+  layout: vertical;
+}
+element {
+  padding: 8px;
+  border-radius: 10px;
+  background-color: #1e1e2e;
+  orientation: vertical;
+  cursor: pointer;
+}
+element selected.normal {
+  background-color: #cba6f7;
+  border-radius: 10px;
+}
+element-icon {
+  size: 280px;
+  border-radius: 8px;
+  background-color: transparent;
+}
+element-text {
+  padding: 6px 0px 0px 0px;
+  text-color: #ffffff;
+  background-color: transparent;
+  font: "JetBrains Mono ExtraBold 11";
+  horizontal-align: 0.5;
+}

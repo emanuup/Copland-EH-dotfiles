@@ -1,0 +1,30 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+/* Rofi Config for Buscar en Google) */
+
+@import "~/.config/rofi/config.rasi"  
+
+/* ---- Window ---- */
+window {
+	width: 40%;
+	//orientation: horizontal;
+	height: inherit;
+    y-offset: 10px;
+    location: north;
+    children: [ "entry", "message" ];
+    border: 2px;
+    border-color: white/25%;
+}
+
+/* ---- Entry ---- */ 
+entry {
+	expand: true;
+	placeholder: " Buscar en Google";
+	horizontal-align: 0.5;
+	padding: 15px;
+	border-radius: inherit;
+}
+
+
+/* Nota legible en cualquier tema */
+message { background-color: #121212; }
+message textbox { background-color: transparent; text-color: #F7F9F9; }
