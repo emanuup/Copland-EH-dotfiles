@@ -1,3 +1,4 @@
 *.bak
 *.log
 .initial_startup_done
+.initial_startup_done
