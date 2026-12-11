@@ -135,7 +135,7 @@ apply_image_wallpaper() {
     awww-daemon --format xrgb &
   fi
 
-  awww img -o "$focused_monitor" "$image_path" $awww_PARAMS
+  awww img -o "$(hyprctl monitors -j | jq -r ".[].name" | paste -sd,)" "$image_path" $awww_PARAMS
 
   # Correr scripts extra (se pasa la ruta de la imagen para evitar condiciones de carrera con la caché)
   "$SCRIPTSDIR/Wallustawww.sh" "$image_path"
