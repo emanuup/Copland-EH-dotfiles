@@ -19,8 +19,3 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon --format xrgb")
     hl.exec_cmd("bash -c \"sleep 1; awww restore\"")
 end)
-
--- Aviso al cambiar la distribución del teclado
-hl.on("hyprland.start", function()
-    hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/UserScripts/KeyboardLayoutNotify.sh")
-end)
