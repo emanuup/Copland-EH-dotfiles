@@ -1,0 +1,9 @@
+Los Dots de Hyprland de KooL
+
+1.) Se sugiere no renombrar ningún archivo de este directorio, ya que está conectado y se referencia (source) desde hyprland.conf en ~/.config/hypr
+2.) Este directorio, junto con el directorio UserScripts, NO se tocará al ejecutar upgrade.sh
+3.) Sin embargo, si Hyprland tiene un cambio grande en su configuración (ej. la sección de blur se mueve a otro grupo), tendrás que manejar ese cambio vos mismo
+4.) Guía sobre los keybinds: se sugiere NO asignar un keybind que ya esté seteado en los Keybinds por defecto, porque va a generar conflicto. Si en algún momento Hyprland decide tener keybinds globales, ahí sí los voy a ajustar
+5.) Si creés que los keybinds por defecto DEBERÍAN ajustarse, abrí un issue en mi página de GitHub y presentá un argumento válido, como conflicto con keybinds GLOBALES, etc.
+
+Voy a actualizar la wiki de Hyprland-Dots con más guías. Asegurate de revisar también los changelogs.
