@@ -1,0 +1,7 @@
+#!/bin/bash
+THEMES=(pixel-night-city pixel-rainyroom pixel-skyscrapers pixel-sakura)
+CONF=/etc/sddm.conf
+PICK=${THEMES[RANDOM % ${#THEMES[@]}]}
+[ -f "/usr/share/sddm/themes/$PICK/Main.qml" ] || exit 0
+sed -i "s|^Current=.*|Current=$PICK|" "$CONF"
+exit 0
