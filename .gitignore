@@ -2,3 +2,5 @@
 *.log
 .initial_startup_done
 .initial_startup_done
+hypr/wallpaper_effects/
+hypr/extra/current-wallpaper
