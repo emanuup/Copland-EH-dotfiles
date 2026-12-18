@@ -4,3 +4,6 @@
 .initial_startup_done
 hypr/wallpaper_effects/
 hypr/extra/current-wallpaper
+hypr/.config/hypr/wallpaper_effects/
+hypr/.config/hypr/extra/current-wallpaper
+hypr/.config/hypr/.initial_startup_done

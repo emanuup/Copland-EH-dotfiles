@@ -58,7 +58,6 @@ hl.config({
 hl.config({
     input = {
         kb_layout = "latam,us",
-        kb_options = "grp:alt_shift_toggle",
         -- Distribución de teclado latinoamericano
         -- Variante del teclado (vacío = por defecto)
         -- Modelo del teclado (vacío = por defecto)
