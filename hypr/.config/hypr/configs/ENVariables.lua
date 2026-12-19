@@ -68,9 +68,9 @@ hl.env("QT_SCALE_FACTOR", 1.5)
 
 -- https://wiki.hyprland.org/Hypr-Ecosystem/hyprcursor/
 
-hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("HYPRCURSOR_THEME", "capitaine-cursors")
 
-hl.env("HYPRCURSOR_SIZE", 30)
+hl.env("HYPRCURSOR_SIZE", 28)
 
 hl.env("XCURSOR_THEME", "capitaine-cursors")
 
