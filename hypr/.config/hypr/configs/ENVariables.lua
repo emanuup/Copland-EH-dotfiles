@@ -68,11 +68,12 @@ hl.env("QT_SCALE_FACTOR", 1.5)
 
 -- https://wiki.hyprland.org/Hypr-Ecosystem/hyprcursor/
 
-hl.env("HYPRCURSOR_THEME", "capitaine-cursors")
+hl.env("HYPRCURSOR_THEME", "capitaine-hypr-light")
 
 hl.env("HYPRCURSOR_SIZE", 28)
 
-hl.env("XCURSOR_THEME", "capitaine-cursors")
+hl.env("XCURSOR_THEME", "capitaine-cursors-light")
+hl.env("XCURSOR_SIZE", 34)
 
 --## firefox ###
 
