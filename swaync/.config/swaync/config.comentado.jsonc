@@ -1,0 +1,116 @@
+{
+
+  // ---- Posición del panel de notificaciones ----
+  "positionX": "right",        // Posición horizontal: left, center, right
+  "positionY": "top",           // Posición vertical: top, bottom
+  "layer": "overlay",           // Capa: encima de todo
+  "control-center-layer": "top", // Capa del centro de control
+  "layer-shell": true,          // Usa layer-shell de Wayland
+  "cssPriority": "user",        // Prioridad del CSS: user sobreescribe el default
+
+  // ---- Márgenes del centro de control ----
+  "control-center-margin-top": 5,     // Margen superior
+  "control-center-margin-bottom": 0,  // Margen inferior
+  "control-center-margin-right": 0,   // Margen derecho
+  "control-center-margin-left": 0,    // Margen izquierdo
+
+  // ---- Configuración de notificaciones ----
+  "notification-2fa-action": true,          // Soporte para acciones 2FA
+  "notification-inline-replies": false,     // Respuestas inline desactivadas
+  "notification-icon-size": 24,            // Tamaño del ícono de notificación
+  "notification-body-image-height": 100,   // Alto de imagen en notificación
+  "notification-body-image-width": 100,    // Ancho de imagen en notificación
+  "notification-window-width": 400,        // Ancho de la ventana de notificación
+
+  // ---- Tiempos de notificación (en segundos) ----
+  "timeout": 4,           // Tiempo normal hasta desaparecer
+  "timeout-low": 3,       // Tiempo para notificaciones de baja prioridad
+  "timeout-critical": 0,  // Notificaciones críticas no desaparecen (0 = infinito)
+
+  // ---- Tamaño del centro de control ----
+  "fit-to-screen": false,         // No ajustar al tamaño de pantalla
+  "control-center-width": 600,    // Ancho del centro de control
+  "control-center-height": 720,   // Alto del centro de control
+
+  // ---- Comportamiento general ----
+  "keyboard-shortcuts": true,       // Atajos de teclado activados
+  "image-visibility": "when-available", // Mostrar imagen solo si está disponible
+  "transition-time": 200,           // Tiempo de animación en milisegundos
+  "hide-on-clear": false,           // No ocultar al limpiar notificaciones
+  "hide-on-action": true,           // Ocultar al hacer clic en una acción
+  "script-fail-notify": true,       // Notificar si un script falla
+
+  // ---- Widgets del centro de control (en orden) ----
+  "widgets": [
+      "dnd",          // No molestar
+      "buttons-grid", // Botones de acciones rápidas
+      "mpris",        // Control de música
+      "volume",       // Control de volumen
+      "backlight",    // Control de brillo
+      "title",        // Título del panel
+      "notifications" // Lista de notificaciones
+  ],
+
+  "widget-config": {
+      // Título del panel
+      "title": {
+          "text": "Notificaciones",   // Texto del título
+          "clear-all-button": true,   // Botón para limpiar todo
+          "button-text": "Limpiar"    // Texto del botón
+	  
+      },
+      // No molestar
+      "dnd": {
+          "text": "No Molestar"
+      },
+      // Etiqueta simple
+      "label": {
+          "max-lines": 1,
+          "text": "Notificación"
+      },
+      // Control de música
+      "mpris": {
+          "image-size": 96,     // Tamaño de la portada del álbum
+          "image-radius": 0,     // Redondeo de la portada
+	  "blacklist": ["playerctld"] // Ignorar el proxy de playerctl, que duplica a spotify
+      },
+      // Volumen
+      "volume": {
+          "label": "󰕾"  // Ícono de volumen
+      },
+      // Brillo
+      "backlight": {
+          "device": "amdgpu_bl1",
+          "label": "󰃟"  // Ícono de brillo
+      },
+      // Botones de acciones rápidas
+      "buttons-grid": {
+          "actions": [
+              {
+                  "label": "󰐥",   // Ícono apagado
+                  "command": "bash -c $HOME/.config/hypr/scripts/Wlogout.sh"  // Menú apagado
+              },
+              {
+                  "label": "󰌾",   // Ícono candado
+                  "command": "bash -c $HOME/.config/hypr/scripts/LockScreen.sh"  // Bloquear pantalla
+              },
+              {
+                  "label": "󰍃",   // Ícono salir
+                  "command": "hyprctl dispatch exit"  // Salir de Hyprland
+              },
+              {
+                  "label": "󰀝",   // Ícono avión
+                  "command": "bash -c $HOME/.config/hypr/scripts/AirplaneMode.sh"  // Modo avión
+              },
+              {
+                  "label": "󰝟",   // Ícono silencio
+                  "command": "pactl set-sink-mute @DEFAULT_SINK@ toggle"  // Silenciar audio
+              },
+              {
+                  "label": "󰂯",   // Ícono Bluetooth
+                  "command": "blueman-manager"  // Abrir Bluetooth
+              }
+          ]
+      }
+  }
+}

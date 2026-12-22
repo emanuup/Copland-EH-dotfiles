@@ -46,11 +46,11 @@ main() {
         # Pick a random theme from the original themes_array (excluding "Random")
         random_theme=${themes_array[$((RANDOM % (${#themes_array[@]} - 1) + 1))]}
         theme_to_set="$random_theme"
-        notify-send -i "$iDIR/ja.png" "Random theme:" "selected: $random_theme"
+        notify-send -i "$iDIR/ja.png" "Tema aleatorio:" "$random_theme"
     else
         # Set theme to the selected choice
         theme_to_set="$choice"
-        notify-send -i "$iDIR/ja.png" "Theme selected:" "$choice"
+        notify-send -i "$iDIR/ja.png" "Tema elegido:" "$choice"
     fi
 
     if [ -f "$zsh_path" ]; then

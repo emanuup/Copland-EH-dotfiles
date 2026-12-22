@@ -175,36 +175,36 @@ rainbow_borders_menu() {
 # Function to display the menu options without numbers
 menu() {
     cat <<EOF
---- USER CUSTOMIZATIONS ---
-Edit User Defaults
-Edit User Keybinds
-Edit User ENV variables
-Edit User Startup Apps (overlay)
-Edit User Window Rules (overlay)
-Edit User Settings
-Edit User Decorations
-Edit User Animations
-Edit User Laptop Settings
---- SYSTEM DEFAULTS  ---
-Edit System Default Keybinds
-Edit System Default Startup Apps
-Edit System Default Window Rules
-Edit System Default Settings
---- UTILITIES ---
-Set SDDM Wallpaper
-Choose Kitty Terminal Theme
-Configure Monitors (nwg-displays)
-Configure Workspace Rules (nwg-displays)
-GTK Settings (nwg-look)
-QT Apps Settings (qt6ct)
-QT Apps Settings (qt5ct)
-Choose Hyprland Animations
-Choose Monitor Profiles
-Choose Rofi Themes
-Search for Keybinds
-Toggle Game Mode
-Switch Dark-Light Theme
-Rainbow Borders Mode
+--- MI PERSONALIZACIÓN ---
+Editar valores por defecto
+Editar mis atajos
+Editar variables de entorno
+Editar mis apps de inicio
+Editar mis reglas de ventanas
+Editar mis ajustes
+Editar decoraciones
+Editar animaciones
+Editar ajustes del portátil
+--- VALORES DEL SISTEMA ---
+Editar atajos del sistema
+Editar apps de inicio del sistema
+Editar reglas de ventanas del sistema
+Editar ajustes del sistema
+--- UTILIDADES ---
+Poner fondo de SDDM
+Elegir tema de Kitty
+Configurar monitores (nwg-displays)
+Configurar espacios de trabajo (nwg-displays)
+Ajustes GTK (nwg-look)
+Ajustes Qt6 (qt6ct)
+Ajustes Qt5 (qt5ct)
+Elegir animaciones de Hyprland
+Elegir perfil de monitor
+Elegir tema de Rofi
+Buscar atajos
+Activar o desactivar modo juego
+Cambiar tema claro u oscuro
+Modo de bordes arcoíris
 EOF
 }
 
@@ -214,58 +214,58 @@ main() {
     
     # Map choices to corresponding files
     case "$choice" in
-    	"Edit User Defaults") file="$UserConfigs/01-UserDefaults.conf" ;;
-        "Edit User ENV variables") file="$UserConfigs/ENVariables.conf" ;;
-        "Edit User Keybinds") file="$UserConfigs/UserKeybinds.conf" ;;
-        "Edit User Startup Apps (overlay)") file="$UserConfigs/Startup_Apps.conf" ;;
-        "Edit User Window Rules (overlay)") file="$UserConfigs/WindowRules.conf" ;;
-        "Edit User Settings") file="$configs/SystemSettings.conf"; show_info "Editing default settings. Copy to UserConfigs/UserSettings.conf to override." ;;
-        "Edit User Decorations") file="$UserConfigs/UserDecorations.conf" ;;
-        "Edit User Animations") file="$UserConfigs/UserAnimations.conf" ;;
-        "Edit User Laptop Settings") file="$UserConfigs/Laptops.conf" ;;
-        "Edit System Default Keybinds") file="$configs/Keybinds.conf" ;;
-        "Edit System Default Startup Apps") file="$configs/Startup_Apps.conf" ;;
-        "Edit System Default Window Rules") file="$configs/WindowRules.conf" ;;
-        "Edit System Default Settings") file="$configs/SystemSettings.conf" ;;
-        "Set SDDM Wallpaper") $scriptsDir/sddm_wallpaper.sh --normal ;;
-        "Choose Kitty Terminal Theme") $scriptsDir/Kitty_themes.sh ;;
-        "Configure Monitors (nwg-displays)") 
+    	"Editar valores por defecto") file="$UserConfigs/01-UserDefaults.lua" ;;
+        "Editar variables de entorno") file="$UserConfigs/ENVariables.lua" ;;
+        "Editar mis atajos") file="$UserConfigs/UserKeybinds.lua" ;;
+        "Editar mis apps de inicio") file="$UserConfigs/Startup_Apps.lua" ;;
+        "Editar mis reglas de ventanas") file="$UserConfigs/WindowRules.lua" ;;
+        "Editar mis ajustes") file="$UserConfigs/UserSettings.lua" ;;
+        "Editar decoraciones") file="$UserConfigs/UserDecorations.lua" ;;
+        "Editar animaciones") file="$UserConfigs/UserAnimations.lua" ;;
+        "Editar ajustes del portátil") file="$UserConfigs/Laptops.lua" ;;
+        "Editar atajos del sistema") file="$configs/Keybinds.lua" ;;
+        "Editar apps de inicio del sistema") file="$configs/Startup_Apps.lua" ;;
+        "Editar reglas de ventanas del sistema") file="$configs/WindowRules.lua" ;;
+        "Editar ajustes del sistema") file="$configs/SystemSettings.lua" ;;
+        "Poner fondo de SDDM") $scriptsDir/sddm_wallpaper.sh --normal ;;
+        "Elegir tema de Kitty") $scriptsDir/Kitty_themes.sh ;;
+        "Configurar monitores (nwg-displays)") 
             if ! command -v nwg-displays &>/dev/null; then
                 notify-send -i "$iDIR/error.png" "E-R-R-O-R" "Install nwg-displays first"
                 exit 1
             fi
             nwg-displays ;;
-        "Configure Workspace Rules (nwg-displays)") 
+        "Configurar espacios de trabajo (nwg-displays)") 
             if ! command -v nwg-displays &>/dev/null; then
                 notify-send -i "$iDIR/error.png" "E-R-R-O-R" "Install nwg-displays first"
                 exit 1
             fi
             nwg-displays ;;
-		"GTK Settings (nwg-look)") 
+		"Ajustes GTK (nwg-look)") 
             if ! command -v nwg-look &>/dev/null; then
                 notify-send -i "$iDIR/error.png" "E-R-R-O-R" "Install nwg-look first"
                 exit 1
             fi
             nwg-look ;;
-		"QT Apps Settings (qt6ct)") 
+		"Ajustes Qt6 (qt6ct)") 
             if ! command -v qt6ct &>/dev/null; then
                 notify-send -i "$iDIR/error.png" "E-R-R-O-R" "Install qt6ct first"
                 exit 1
             fi
             qt6ct ;;
-		"QT Apps Settings (qt5ct)") 
+		"Ajustes Qt5 (qt5ct)") 
             if ! command -v qt5ct &>/dev/null; then
                 notify-send -i "$iDIR/error.png" "E-R-R-O-R" "Install qt5ct first"
                 exit 1
             fi
             qt5ct ;;
-        "Choose Hyprland Animations") $scriptsDir/Animations.sh ;;
-        "Choose Monitor Profiles") $scriptsDir/MonitorProfiles.sh ;;
-        "Choose Rofi Themes") $scriptsDir/RofiThemeSelector.sh ;;
-        "Search for Keybinds") $scriptsDir/KeyBinds.sh ;;
-        "Toggle Game Mode") $scriptsDir/GameMode.sh ;;
-        "Switch Dark-Light Theme") $scriptsDir/DarkLight.sh ;;
-        "Rainbow Borders Mode") rainbow_borders_menu ;;
+        "Elegir animaciones de Hyprland") $scriptsDir/Animations.sh ;;
+        "Elegir perfil de monitor") $scriptsDir/MonitorProfiles.sh ;;
+        "Elegir tema de Rofi") $scriptsDir/RofiThemeSelector.sh ;;
+        "Buscar atajos") $scriptsDir/KeyBinds.sh ;;
+        "Activar o desactivar modo juego") $scriptsDir/GameMode.sh ;;
+        "Cambiar tema claro u oscuro") $scriptsDir/DarkLight.sh ;;
+        "Modo de bordes arcoíris") rainbow_borders_menu ;;
         *) return ;;  # Do nothing for invalid choices
     esac
 

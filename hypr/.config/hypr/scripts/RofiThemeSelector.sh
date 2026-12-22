@@ -124,7 +124,7 @@ while true; do
   chosen_index_from_rofi=$(echo -e "$rofi_input_list_trimmed" |
     rofi -dmenu -i \
       -format 'i' \
-      -p "Rofi Theme" \
+      -p "Tema de Rofi" \
       -mesg " <span foreground='#F7F9F9'><b>NOTA</b> › Enter: previsualizar  |  Ctrl+S: aplicar y salir  |  Esc: cancelar</span>" \
       -config "$ROFI_THEME_FOR_THIS_SCRIPT" \
       -selected-row "$current_selection_index" \

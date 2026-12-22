@@ -150,7 +150,7 @@ declare -i SELECTED
 
 select_theme()
 {
-    local MORE_FLAGS=(-dmenu -format i -no-custom -p "Theme" -markup -config "${TMP_CONFIG_FILE}" -i)
+    local MORE_FLAGS=(-dmenu -format i -no-custom -p "Tema" -markup -config "${TMP_CONFIG_FILE}" -i)
     MORE_FLAGS+=(-kb-custom-1 "Alt-a")
     MORE_FLAGS+=(-u 2,3 -a 4,5 )
     local CUR="default"
@@ -219,7 +219,7 @@ then
     # Send notification with the selected theme name
     selection="${theme_names[${SELECTED}]}"
     if [ -n "$NOTIFY_SEND" ]; then
-        notify-send -u low -i "$iDIR/ja.png"  "Rofi Theme applied:" "$selection"
+        notify-send -u low -i "$iDIR/ja.png"  "Tema de Rofi aplicado:" "$selection"
     fi
 fi
 

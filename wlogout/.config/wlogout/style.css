@@ -1,0 +1,48 @@
+/* wlogout: tarjetas oscuras con borde de acento (wallust), mismo estilo que el hyprlock */
+
+/* Colores generados por wallust */
+@import '../../.config/waybar/wallust/colors-waybar.css';
+
+/* Fondo: capa semitransparente; el desenfoque lo aplica Hyprland con una layerrule */
+window {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13pt;
+    font-weight: bold;
+    color: #e6e6e6;
+    background-color: rgba(8, 8, 12, 0.92);
+}
+
+/* Cada botón es una tarjeta redondeada. El ícono es un SVG centrado arriba;
+   padding-top baja el texto para que quede debajo del ícono */
+button {
+    margin: 10px;
+    padding-top: 90px;
+    min-width: 200px;
+    color: rgba(230, 230, 230, 0.6);
+    background-color: rgba(20, 20, 20, 0.88);
+    background-repeat: no-repeat;
+    background-position: center 38%;
+    background-size: 26%;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    outline-style: none;
+    box-shadow: none;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Selección: borde y tinte con el acento de wallust, sin mover la tarjeta */
+button:hover,
+button:focus,
+button:active {
+    color: #ffffff;
+    background-color: alpha(@color12, 0.22);
+    border-color: @color12;
+    outline-style: none;
+}
+
+/* Íconos (Lucide, licencia ISC) */
+#lock     { background-image: image(url("./icons/lock.svg")); }
+#suspend  { background-image: image(url("./icons/suspend.svg")); }
+#logout   { background-image: image(url("./icons/logout.svg")); }
+#reboot   { background-image: image(url("./icons/reboot.svg")); }
+#shutdown { background-image: image(url("./icons/power.svg")); }

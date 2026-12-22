@@ -1,0 +1,445 @@
+/* Colores de swaync — tomados de wallust via waybar.css */
+
+@import '../../.config/waybar/wallust/colors-waybar.css';
+
+/* ---- Definición de colores ---- */
+@define-color noti-accent @color12;
+@define-color noti-border-color alpha(@color12, 0.35);
+@define-color noti-bg rgb(12, 12, 18);
+@define-color noti-bg-alt @background-alt;
+@define-color noti-bg-hover @background;
+@define-color text-color @foreground;        
+          
+         
+           
+              
+
+/* ---- Fuente global ---- */
+* {
+    font-family: "JetBrains Mono Nerd Font";
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* ---- Fila de notificación al enfocar o pasar el mouse ---- */
+.control-center .notification-row:focus,
+.control-center .notification-row:hover {
+    opacity: 1;
+    background: @noti-bg;
+    border-radius: 0
+}
+
+.notification-row {
+    outline: none;
+}
+
+/* ---- Notificación individual ---- */
+.notification {
+    background: @noti-bg;
+    padding: 6px 10px;
+    border-radius: 0;
+    border: 1px solid @noti-border-color;  /* Borde con color del wallust */
+    padding: 0;
+}
+
+.notification-default-action {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+/* ---- Botón de cerrar notificación (X) ---- */
+.close-button {
+    background: #f7768e;       /* Rosa/rojo */
+    color: @noti-bg;
+    text-shadow: none;
+    padding: 0;
+    border-radius: 0;
+    margin-top: 5px;
+    margin-right: 5px;
+}
+
+.close-button:hover {
+    box-shadow: none;
+    background: #f7768e;
+    transition: all .15s ease-in-out;
+    border: none
+}
+
+/* ---- Botón de acción de notificación ---- */
+.notification-action {
+    border: 1px solid @noti-border-color;
+    border-top: none;
+    border-radius: 0;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+    color: @text-color;
+    background: @noti-bg
+}
+
+.notification-default-action {
+    border-radius: 0;
+    margin: 5px;
+}
+
+.notification-default-action:not(:only-child) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0
+}
+
+.notification-action:first-child {
+    border-bottom-left-radius: 0;
+    background: @noti-bg
+}
+
+.notification-action:last-child {
+    border-bottom-right-radius: 0;
+    background: @noti-bg-alt
+}
+
+/* ---- Respuesta inline ---- */
+.inline-reply {
+    margin-top: 8px
+}
+
+.inline-reply-entry {
+    background: @noti-bg;
+    color: @text-color;
+    caret-color: @text-color;
+    border: 1px solid @noti-border-color;
+    border-radius: 0
+}
+
+.inline-reply-button {
+    font-size: 0.5rem;
+    margin-left: 4px;
+    background: @noti-bg;
+    border: 1px solid @noti-border-color;
+    border-radius: 0;
+    color: @text-color
+}
+
+.inline-reply-button:disabled {
+    background: initial;
+    color: @text-color;
+    border: 1px solid transparent
+}
+
+.inline-reply-button:hover {
+    background: @noti-bg-hover
+}
+
+/* ---- Imagen en el cuerpo de la notificación ---- */
+.body-image {
+    margin-top: 6px;
+    color: @text-color;
+    border-radius: 0
+}
+
+/* ---- Textos de la notificación ---- */
+.summary {
+    font-size: 1rem;
+    font-weight: bold;       /* Título en negrita */
+    background: transparent;
+    color: @text-color;
+    text-shadow: none
+}
+
+.time {
+    font-size: 1rem;
+    font-weight: normal;       /* Hora en negrita */
+    background: transparent;
+    color: @text-color;
+    text-shadow: none;
+    margin-right: 18px
+}
+
+.body {
+    font-size: 1rem;
+    font-weight: normal;       /* Cuerpo en negrita */
+    background: transparent;
+    color: @text-color;
+    text-shadow: none
+}
+
+/* ---- Centro de control ---- */
+.control-center {
+    background: @noti-bg;
+    border: 1px solid @noti-border-color;
+    color: @text-color;
+    border-radius: 0;     /* Esquinas redondeadas del panel */
+}
+
+.control-center-list {
+    background: transparent
+}
+
+.control-center-list-placeholder {
+    opacity: 0.5              /* Lista vacía semitransparente */
+}
+
+.floating-notifications {
+    background: transparent;  /* Fondo transparente para notificaciones flotantes */
+}
+
+.blank-window {
+    background: alpha(black, 0.1)  /* Fondo casi transparente de la ventana */
+}
+
+/* ---- Widget título ---- */
+.widget-title {
+    color: @text-color;
+    background: @noti-bg-alt;
+    padding: 3px 6px;
+    margin: 5px;
+    font-size: 1rem;
+    border-radius: 0;
+}
+
+.widget-title>button {
+    font-size: 0.75rem;
+    color: @text-color;
+    border-radius: 0;
+    background: transparent;
+    border: 0.5px solid @noti-border-color;
+}
+
+/* Botón limpiar todo al pasar el mouse — se vuelve rojo */
+.widget-title>button:hover {
+    background: @text-color;
+    color: red;
+}
+
+/* ---- Widget No Molestar ---- */
+.widget-dnd {
+    background: @noti-bg-alt;
+    padding: 3px 6px;
+    margin: 5px;
+    border-radius: 0;
+    font-size: 0.5rem;
+    color: @noti-border-color;
+}
+
+.widget-dnd>switch {
+    border-radius: 0;
+    border: 1px solid #7aa2f7;    /* Azul cuando está desactivado */
+    background: @noti-border-color;
+}
+
+.widget-dnd>switch:checked {
+    background: #f7768e;           /* Rosa/rojo cuando está activado */
+    border: 1px solid #f7768e;
+}
+
+.widget-dnd>switch slider {
+    background: @noti-bg;
+    border-radius: 0
+}
+
+/* ---- Widget etiqueta ---- */
+.widget-label {
+    margin: 5px;
+}
+
+.widget-label>label {
+    font-size: 1rem;
+    color: @text-color;
+}
+
+/* ---- Widget MPRIS (control de música) ---- */
+.widget-mpris {
+    color: @text-color;
+    background: @noti-bg;
+    padding: 3px 6px;
+    margin: 5px;
+    border-radius: 0;
+}
+
+.widget-mpris > box > button {
+    border-radius: 0;
+}
+
+.widget-mpris-player {
+    padding: 3px 6px;
+    margin: 5px;
+}
+
+.widget-mpris-title {
+    font-weight: 100;
+    font-size: 1rem        /* Título de la canción */
+}
+
+.widget-mpris-subtitle {
+    font-size: 0.75rem     /* Artista/álbum */
+}
+
+/* ---- Widget grilla de botones ---- */
+.widget-buttons-grid {
+    font-size: large;
+    color: @noti-border-color;
+    padding: 2px;
+    margin: 5px;
+    border-radius: 0;
+    background: @noti-bg-alt;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button {
+    margin: 1px;
+    background: @noti-bg;
+    border-radius: 0;
+    color: @text-color
+}
+
+/* Botones individuales al pasar el mouse */
+.widget-buttons-grid>flowbox>flowboxchild>button:hover {
+    background: @text-color;
+    color: @noti-bg-hover
+}
+
+/* ---- Barra de menú ---- */
+.widget-menubar>box>.menu-button-bar>button {
+    border: none;
+    background: transparent
+}
+
+.topbar-buttons>button {
+    border: none;
+    background: transparent
+}
+
+/* ---- Widget volumen ---- */
+.widget-volume {
+    background: @noti-bg-alt;
+    padding: 2px;
+    margin: 10px 10px 5px 10px;
+    border-radius: 0;
+    font-size: x-large;
+    color: @text-color
+}
+
+.widget-volume>box>button {
+    background: @noti-border-color;
+    border: none
+}
+
+.per-app-volume {
+    background-color: @noti-bg;
+    padding: 4px 8px 8px;
+    margin: 0 8px 8px;
+    border-radius: 0;
+    color: @text-color
+}
+
+/* ---- Widget brillo ---- */
+.widget-backlight {
+    background: @noti-bg-alt;
+    padding: 5px;
+    margin: 10px 10px 5px 10px;
+    border-radius: 0;
+    font-size: x-large;
+    color: @text-color
+}
+
+/* ---- Tarjeta sin padding; el contenido lleva el suyo ---- */
+.notification {
+    padding: 0;
+}
+
+.notification-default-action {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+.notification-content {
+    padding: 6px 10px;
+}
+
+/* ---- Botones de acción: cuadrados y pegados a los bordes ---- */
+.notification-action,
+.notification-action:first-child,
+.notification-action:last-child {
+    margin: 0;
+    border: none;
+    border-top: 1px solid @noti-border-color;
+    border-radius: 0;
+}
+
+.notification-action:not(:last-child) {
+    border-right: 1px solid @noti-border-color;
+}
+
+/* ---- Botón de cerrar (X) redondo ---- */
+.close-button {
+    border-radius: 100px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+}
+
+/* ---- Botones de acción más compactos ---- */
+.notification-action,
+.notification-action:first-child,
+.notification-action:last-child {
+    padding: 2px 8px;
+    min-height: 0;
+    font-size: 0.85rem;
+    background-image: none;
+    box-shadow: none;
+}
+
+
+/* ---- Variables del tema: esquinas cuadradas en todo ---- */
+:root {
+    --noti-bg-alpha: 1;
+    --noti-bg: 12, 12, 18;
+    --cc-bg: rgb(12, 12, 18);
+    --border-radius: 0px;
+}
+
+/* ---- Botones de acción (mismo selector que el del sistema) ---- */
+.notification-row .notification-background .notification .notification-alt-actions {
+    margin: 0;
+    padding: 0;
+}
+
+.notification-row .notification-background .notification .notification-action {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+    margin: 0;
+    padding: 2px 8px;
+    min-height: 0;
+    font-size: 0.85rem;
+    border: none;
+    border-top: 1px solid @noti-border-color;
+    border-radius: 0;
+    background-image: none;
+    box-shadow: none;
+}
+
+/* ---- Separación en el centro entre botones de acción ---- */
+.notification-row .notification-background .notification .notification-action:not(:last-child) {
+    margin-right: 3px;
+}
+
+.notification-row .notification-background .notification .notification-action:not(:first-child) {
+    margin-left: 3px;
+}
+
+/* ---- Sliders de volumen y brillo con el acento de wallust ---- */
+.widget-volume scale trough highlight,
+.widget-backlight scale trough highlight {
+    background: @noti-accent;
+    border-radius: 0;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+    border-radius: 0;
+}

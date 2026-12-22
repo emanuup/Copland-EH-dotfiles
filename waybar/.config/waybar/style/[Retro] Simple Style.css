@@ -1,0 +1,158 @@
+/* ESTILO DE WAYBAR */
+/* Estilo Simple */
+
+/* ---- Colores principales de la barra ---- */
+@define-color background #1d2021; /* Color de fondo (gris oscuro) */
+@define-color foreground #ebdbb2; /* Color del texto (beige claro) */
+@define-color dim        #928374; /* Color atenuado (gris) */
+@define-color yellow     #fabd2f; /* Color amarillo para advertencias */
+@define-color red        #fb4934; /* Color rojo para alertas críticas */
+@define-color green      #b8bb26; /* Color verde para estado bueno */
+
+/* ---- Fuente global de todos los elementos ---- */
+* {
+    font-family: "JetBrainsMono Nerd Font"; /* Fuente con íconos Nerd Font */
+    font-weight: bold;
+    min-height: 0;
+    /* Ajustá font-size a 100% si usás escala 1.00 en nwg-look */
+    font-size: 101%;
+    font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
+}
+
+/* ---- Ventana principal de Waybar ---- */
+window#waybar {
+    background: @background;           /* Fondo oscuro */
+    color: @foreground;                /* Texto claro */
+    transition-property: background-color;
+    transition-duration: 0.5s;        /* Transición suave al cambiar tema */
+}
+
+/* ---- Botones de workspaces y taskbar ---- */
+#taskbar button,
+#workspaces button {
+    color: @foreground;
+}
+
+/* Workspace/taskbar activo — línea verde abajo */
+#taskbar button.active,
+#workspaces button.active {
+    border-bottom: 1px solid green;
+}
+
+/* Workspace/taskbar urgente — línea roja abajo */
+#taskbar button.urgent,
+#workspaces button.urgent {
+    border-bottom: 2px solid red;
+}
+
+#submap {
+    border-bottom: 1px solid red;
+}
+
+/* ---- Padding general de todos los módulos ---- */
+#backlight, #backlight-slider, #battery, #bluetooth,
+#clock, #cpu, #disk, #idle_inhibitor, #keyboard-state,
+#memory, #mode, #mpris, #network, #power-profiles-daemon,
+#pulseaudio, #pulseaudio-slider, #taskbar, #taskbar button,
+#temperature, #tray, #window, #wireplumber, #workspaces,
+#custom-backlight, #custom-nightlight, #custom-browser,
+#custom-cava_mviz, #custom-cycle_wall, #custom-dot_update,
+#custom-file_manager, #custom-keybinds, #custom-keyboard,
+#custom-light_dark, #custom-lock, #custom-hint,
+#custom-hypridle, #custom-menu, #custom-playerctl,
+#custom-power_vertical, #custom-power, #custom-quit,
+#custom-reboot, #custom-settings, #custom-spotify,
+#custom-swaync, #custom-tty, #custom-updater,
+#custom-hyprpicker, #custom-weather,
+#custom-weather.clearNight, #custom-weather.cloudyFoggyDay,
+#custom-weather.cloudyFoggyNight, #custom-weather.default,
+#custom-weather.rainyDay, #custom-weather.rainyNight,
+#custom-weather.severe, #custom-weather.showyIcyDay,
+#custom-weather.snowyIcyNight, #custom-weather.sunnyDay {
+    padding: 12px;          /* Espacio interno de cada módulo */
+    color: @foreground;    /* Color del texto */
+}
+
+/* ---- Estado de advertencia (amarillo) ---- */
+#battery.warning,
+#disk.warning,
+#memory.warning,
+#cpu.warning {
+    border-top: 3px solid @background;
+    border-bottom: 3px solid yellow; /* Línea amarilla abajo */
+}
+
+/* ---- Animación de parpadeo para batería crítica ---- */
+@keyframes blink {
+    to {
+        color: @background;
+    }
+}
+
+/* Batería crítica sin cargar — parpadeo rojo */
+#battery.critical:not(.charging) {
+    background-color: @red;
+    color: white;
+    animation-name: blink;
+    animation-duration: 3.0s;          /* Dura 3 segundos por ciclo */
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite; /* Parpadea infinitamente */
+    animation-direction: alternate;
+    box-shadow: inset 0 -3px transparent;
+}
+
+/* ---- Indicadores de estado ---- */
+/* Hypridle desactivado o inhibidor activo — verde neón */
+#custom-hypridle.notactive,
+#idle_inhibitor.activated {
+    color: #39FF14;                    /* Verde neón brillante */
+    border-bottom: 3px solid yellow;  /* Línea amarilla abajo */
+}
+
+/* ---- Estado crítico (rojo) ---- */
+#battery.critical,
+#disk.critical,
+#memory.critical,
+#cpu.critical {
+    border-top: 3px solid @background;
+    border-bottom: 3px solid red;     /* Línea roja abajo */
+}
+
+/* Temperatura crítica — fondo rojo */
+#temperature.critical {
+    background-color: red;
+}
+
+/* Batería cargando — línea verde abajo */
+#battery.charging {
+    border-top: 3px solid @background;
+    border-bottom: 3px solid green;
+}
+
+/* ---- Sliders de brillo y volumen ---- */
+#backlight-slider slider,
+#pulseaudio-slider slider {
+    min-width: 0px;
+    min-height: 0px;
+    opacity: 0;              /* El botón del slider es invisible */
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* Barra del slider (fondo gris) */
+#backlight-slider trough,
+#pulseaudio-slider trough {
+    min-width: 80px;         /* Ancho mínimo del slider */
+    min-height: 5px;
+    border-radius: 5px;
+    background-color: @dim;  /* Color gris atenuado */
+}
+
+/* Parte activa del slider (verde) */
+#backlight-slider highlight,
+#pulseaudio-slider highlight {
+    min-height: 10px;
+    border-radius: 5px;
+    background-color: @green; /* Verde para indicar el nivel actual */
+}

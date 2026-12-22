@@ -47,12 +47,12 @@ populate_local_music() {
 play_local_music() {
   populate_local_music
   choice=$(printf "%s\n" "${filenames[@]}" | rofi -i -dmenu -config "$rofi_theme" \
-    -theme-str 'entry { placeholder: "🎵 Choose Local Music"; }')
+    -theme-str 'entry { placeholder: "🎵 Elige una canción"; }')
   [[ -z "$choice" ]] && exit 1
   for ((i = 0; i < "${#filenames[@]}"; ++i)); do
     if [ "${filenames[$i]}" = "$choice" ]; then
       music_playing && stop_music
-      notification "Now Playing:" "$choice"
+      notification "Sonando:" "$choice"
       mpv --no-video --playlist-start="$i" --loop-playlist "${local_music[@]}"
       break
     fi
@@ -62,75 +62,75 @@ play_local_music() {
 # Shuffle and play all local music
 shuffle_local_music() {
   music_playing && stop_music
-  notification "Shuffle Play local music"
+  notification "Música en aleatorio"
   mpv --no-video --shuffle --loop-playlist "$mDIR"
 }
 
 # Play selected online music
 play_online_music() {
   if [ ! -s "$music_list" ]; then
-    notify-send -u low -i "$iDIR/music.png" "No online music found" "Add some with Manage Music"
+    notify-send -u low -i "$iDIR/music.png" "No hay emisoras" "Añádelas en Administrar lista"
     exit 0
   fi
   choice=$(awk -F'|' '{print $1}' "$music_list" | sort | rofi -i -dmenu -config "$rofi_theme" \
-    -theme-str 'entry { placeholder: "🌐 Choose Online Station"; }')
+    -theme-str 'entry { placeholder: "🌐 Elige una emisora"; }')
   [[ -z "$choice" ]] && exit 1
   link=$(awk -F'|' -v name="$choice" '$1 == name {print $2; exit}' "$music_list")
   [[ -z "$link" ]] && {
-    notify-send -u low -i "$iDIR/music.png" "URL not found for" "$choice"
+    notify-send -u low -i "$iDIR/music.png" "No se encontró la URL de" "$choice"
     exit 1
   }
   music_playing && stop_music
-  notification "Now Playing:" "$choice"
+  notification "Sonando:" "$choice"
   mpv --no-video --shuffle "$link"
 }
 
 # Manage online music list (add, remove, view)
 manage_music() {
-  sub_choice=$(printf "Add Music\nRemove Music\nView List" | rofi -dmenu \
+  sub_choice=$(printf "Añadir música\nQuitar música\nVer lista" | rofi -dmenu \
     -config "$rofi_theme_menu" \
-    -theme-str 'entry { placeholder: "🛠️ Manage Music List"; }')
+    -theme-str 'entry { placeholder: "🛠️ Administrar lista"; }')
 
   case "$sub_choice" in
-  "Add Music")
+  "Añadir música")
     name=$(rofi -dmenu -lines 0 -config "$rofi_theme_menu" \
-      -theme-str 'entry { placeholder: "🎼 Enter Music Title"; }')
+      -theme-str 'entry { placeholder: "🎼 Escribe el título"; }')
     [[ -z "$name" ]] && return
     url=$(rofi -dmenu -lines 0 -config "$rofi_theme_menu" \
-      -theme-str 'entry { placeholder: "🔗 Enter Music URL"; }')
+      -theme-str 'entry { placeholder: "🔗 Pega la URL"; }')
     [[ -z "$url" ]] && return
     echo "$name|$url" >>"$music_list"
-    notification "Added" "$name"
+    notification "Añadida" "$name"
     ;;
-  "Remove Music")
+  "Quitar música")
     entry=$(awk -F'|' '{print $1}' "$music_list" | rofi -dmenu -config "$rofi_theme_menu" \
-      -theme-str 'entry { placeholder: "🗑️ Select Music to Remove"; }')
+      -theme-str 'entry { placeholder: "🗑️ Elige qué quitar"; }')
     [[ -z "$entry" ]] && return
     grep -vF "$entry" "$music_list" >"$music_list.tmp" && mv "$music_list.tmp" "$music_list"
-    notification "Removed" "$entry"
+    notification "Quitada" "$entry"
     ;;
-  "View List")
+  "Ver lista")
     # Show only titles, not URLs
     awk -F'|' '{print $1}' "$music_list" | rofi -dmenu -config "$rofi_theme_menu" \
-      -theme-str 'entry { placeholder: "📜 Online Music List"; }' >/dev/null
+      -theme-str 'entry { placeholder: "📜 Lista en línea"; }' >/dev/null
     ;;
   esac
 }
 
 # Main menu
 user_choice=$(printf "%s\n" \
-  "Play from Online Stations" \
-  "Play from Music directory" \
-  "Shuffle Play from Music directory" \
-  "Stop RofiBeats" \
-  "Manage Music List" |
+  "Escuchar emisoras en línea" \
+  "Escuchar mi música" \
+  "Mi música en aleatorio" \
+  "Detener RofiBeats" \
+  "Administrar lista de música" |
   rofi -dmenu -config "$rofi_theme_menu" \
-    -theme-str 'entry { placeholder: "🎧 RofiBeats Menu"; }')
+    -theme-str 'entry { placeholder: "🎧 Menú RofiBeats"; }')
 
 case "$user_choice" in
-"Play from Online Stations") play_online_music ;;
-"Play from Music directory") play_local_music ;;
-"Shuffle Play from Music directory") shuffle_local_music ;;
-"Stop RofiBeats") music_playing && stop_music ;;
-"Manage Music List") manage_music ;;
+"Escuchar emisoras en línea") play_online_music ;;
+"Escuchar mi música") play_local_music ;;
+"Mi música en aleatorio") shuffle_local_music ;;
+"Detener RofiBeats") music_playing && stop_music ;;
+"Administrar lista de música") manage_music ;;
 esac

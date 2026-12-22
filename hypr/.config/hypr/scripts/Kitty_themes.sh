@@ -103,8 +103,8 @@ while true; do
   chosen_index_from_rofi=$(echo -e "$rofi_input_list_trimmed" |
     rofi -dmenu -i \
       -format 'i' \
-      -p "Kitty Theme" \
-      -mesg "Preview: ${theme_to_preview_now} | Enter: Preview | Ctrl+S: Apply & Exit | Esc: Cancel" \
+      -p "Tema de Kitty" \
+      -mesg "Vista previa: ${theme_to_preview_now} | Enter: probar | Ctrl+S: aplicar y salir | Esc: cancelar" \
       -config "$rofi_theme_for_this_script" \
       -selected-row "$current_selection_index" \
       -kb-custom-1 "Control+s") # MODIFIED HERE: Changed to Control+s for custom action 1
@@ -118,12 +118,12 @@ while true; do
       :
     fi
   elif [ $rofi_exit_code -eq 1 ]; then
-    notify_user "$iDIR/note.png" "Kitty Theme" "Selection cancelled. Reverting to original theme."
+    notify_user "$iDIR/note.png" "Kitty Theme" "Cancelado. Se restaura el tema anterior."
     echo "$original_kitty_config_content_backup" >"$kitty_config"
     for pid_kitty in $(pidof kitty); do if [ -n "$pid_kitty" ]; then kill -SIGUSR1 "$pid_kitty"; fi; done
     break
   elif [ $rofi_exit_code -eq 10 ]; then # This is the exit code for -kb-custom-1
-    notify_user "$iDIR/ja.png" "Kitty Theme Applied" "$theme_to_preview_now"
+    notify_user "$iDIR/ja.png" "Tema de Kitty aplicado" "$theme_to_preview_now"
     break
   else
     notify_user "$iDIR/error.png" "Rofi Error" "Unexpected Rofi exit ($rofi_exit_code). Reverting."
