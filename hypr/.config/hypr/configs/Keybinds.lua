@@ -125,7 +125,6 @@ hl.bind(mainMod .. " + " .. "CTRL" .. " + " .. "O", hl.dsp.window.set_prop({ pro
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "K", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/KeyBinds.sh"))
 
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "A", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/Animations.sh"))
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "O", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/UserScripts/ZshChangeTheme.sh"))
 

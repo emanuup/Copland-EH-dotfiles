@@ -59,7 +59,6 @@ GDK_BACKEND=$BACKEND yad \
 " ALT SPACEBAR" "Todas las ventanas Flotantes" "todas las ventanas" \
 " ALT O" "Alternas Desenfoque" "desenfoque normal o reducido" \
 " CTRL O" "Alternar Opacidad Activada o Desactivada" "solo en la ventana activa" \
-" Shift A" "Menú de Animaciones" "Elegir Animaciones via rofi" \
 " CTRL R" "Menú de temas rofi" "Elegir Temas via rofi" \
 " CTRL Shift R" "Menú de Temas Rofi v2" "Selector de Temas Modificado" \
 " SHIFT G" "Modo de juego Activa/Desactiva todas las animaciones" "toggle" \

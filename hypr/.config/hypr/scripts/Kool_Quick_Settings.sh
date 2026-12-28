@@ -198,8 +198,6 @@ Configurar espacios de trabajo (nwg-displays)
 Ajustes GTK (nwg-look)
 Ajustes Qt6 (qt6ct)
 Ajustes Qt5 (qt5ct)
-Elegir animaciones de Hyprland
-Elegir perfil de monitor
 Elegir tema de Rofi
 Buscar atajos
 Activar o desactivar modo juego
@@ -259,8 +257,6 @@ main() {
                 exit 1
             fi
             qt5ct ;;
-        "Elegir animaciones de Hyprland") $scriptsDir/Animations.sh ;;
-        "Elegir perfil de monitor") $scriptsDir/MonitorProfiles.sh ;;
         "Elegir tema de Rofi") $scriptsDir/RofiThemeSelector.sh ;;
         "Buscar atajos") $scriptsDir/KeyBinds.sh ;;
         "Activar o desactivar modo juego") $scriptsDir/GameMode.sh ;;
