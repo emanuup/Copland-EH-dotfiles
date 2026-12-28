@@ -82,6 +82,7 @@ AUR="$(command -v paru || command -v yay || true)"
 paso "Instalando paquetes"
 "$AUR" -S --needed "${PAQUETES[@]}"
 
+xdg-user-dirs-update
 paso "Oh My Zsh y sus plugins"
 clonar() { [ -d "$2" ] || git clone --depth 1 "$1" "$2"; }
 clonar https://github.com/ohmyzsh/ohmyzsh "$HOME/.oh-my-zsh"
