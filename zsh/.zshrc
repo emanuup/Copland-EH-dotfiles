@@ -47,7 +47,6 @@ setopt appendhistory       # Agrega al historial en vez de sobreescribirlo
 
 # Comando para ver specs con pokemon o otro 
 #alias specs='pokemon-colorscripts --no-title -s -r | fastfetch -c $HOME/.config/fastfetch/config-pokemon.jsonc --logo-type file-raw --logo-height 10 --logo-width 5 --logo -'
-alias specs='fastfetch -c ~/.config/fastfetch/config-V2.jsonc'
 
 #Editor de texto
 export EDITOR=nano
@@ -56,3 +55,8 @@ export EDITOR=nano
 # Configuración propia de esta máquina (no va al repo)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
+specs() {
+  local c=compact
+  [ -f ~/.config/fastfetch/bocchi.png ] && c=bocchi
+  fastfetch -c ~/.config/fastfetch/config-$c.jsonc
+}
