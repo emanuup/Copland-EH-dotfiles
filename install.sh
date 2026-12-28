@@ -80,7 +80,7 @@ AUR="$(command -v paru || command -v yay || true)"
 [ -n "$AUR" ] || { echo "Instala paru o yay y vuelve a ejecutar."; exit 1; }
 
 paso "Instalando paquetes"
-"$AUR" -S --needed "${PAQUETES[@]}"
+"$AUR" -Syu --needed "${PAQUETES[@]}"
 
 xdg-user-dirs-update
 paso "Oh My Zsh y sus plugins"
