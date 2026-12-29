@@ -10,8 +10,6 @@ A Hyprland desktop for Arch-based distros, configured in Lua and translated into
 
 ![Wallpaper picker](docs/capturas/fondos.png)
 
-![Overview](docs/capturas/vista-general.png)
-
 ![Power menu](docs/capturas/apagado.png)
 
 ## Features

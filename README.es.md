@@ -10,8 +10,6 @@ Un escritorio Hyprland para distros basadas en Arch, configurado en Lua y en esp
 
 ![Selector de fondos](docs/capturas/fondos.png)
 
-![Vista general](docs/capturas/vista-general.png)
-
 ![Menú de apagado](docs/capturas/apagado.png)
 
 ## Qué incluye
