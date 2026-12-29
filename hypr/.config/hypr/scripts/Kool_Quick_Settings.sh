@@ -199,6 +199,7 @@ Ajustes GTK (nwg-look)
 Ajustes Qt6 (qt6ct)
 Ajustes Qt5 (qt5ct)
 Elegir tema de Rofi
+Elegir animaciones de Hyprland
 Buscar atajos
 Activar o desactivar modo juego
 Cambiar tema claro u oscuro
@@ -258,6 +259,7 @@ main() {
             fi
             qt5ct ;;
         "Elegir tema de Rofi") $scriptsDir/RofiThemeSelector.sh ;;
+        "Elegir animaciones de Hyprland") $scriptsDir/Animations.sh ;;
         "Buscar atajos") $scriptsDir/KeyBinds.sh ;;
         "Activar o desactivar modo juego") $scriptsDir/GameMode.sh ;;
         "Cambiar tema claro u oscuro") $scriptsDir/DarkLight.sh ;;

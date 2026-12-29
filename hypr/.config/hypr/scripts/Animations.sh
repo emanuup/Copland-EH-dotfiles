@@ -1,31 +1,18 @@
 #!/usr/bin/env bash
-# /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
-# For applying Animations from different users
+# Selector de animaciones (basado en el de JaKooLit), para la configuración en Lua
 
-# Check if rofi is already running
-if pidof rofi > /dev/null; then
-  pkill rofi
-fi
+pidof rofi >/dev/null && pkill rofi
 
-# Variables
-iDIR="$HOME/.config/swaync/images"
-SCRIPTSDIR="$HOME/.config/hypr/scripts"
-animations_dir="$HOME/.config/hypr/animations"
-UserConfigs="$HOME/.config/hypr/UserConfigs"
-rofi_theme="$HOME/.config/rofi/config-Animations.rasi"
-msg='<b>NOTA</b> › Esto copiará las animaciones en UserAnimations.conf'
-# list of animation files, sorted alphabetically with numbers first
-animations_list=$(find -L "$animations_dir" -maxdepth 1 -type f | sed 's/.*\///' | sed 's/\.conf$//' | sort -V)
+carpeta="$HOME/.config/hypr/animations"
+destino="$HOME/.config/hypr/UserConfigs/UserAnimations.lua"
+tema="$HOME/.config/rofi/config-Animations.rasi"
+aviso="$HOME/.config/swaync/images/ja.png"
+msg='<b>NOTA</b> › Esto copiará las animaciones en UserAnimations.lua'
 
-# Rofi Menu
-chosen_file=$(echo "$animations_list" | rofi -i -dmenu -config $rofi_theme -mesg "$msg")
+elegido=$(find -L "$carpeta" -maxdepth 1 -name '*.lua' -printf '%f\n' | sed 's/\.lua$//' | sort -V |
+    rofi -i -dmenu -config "$tema" -mesg "$msg")
+[ -n "$elegido" ] || exit 0
 
-# Check if a file was selected
-if [[ -n "$chosen_file" ]]; then
-    full_path="$animations_dir/$chosen_file.conf"    
-    cp "$full_path" "$UserConfigs/UserAnimations.conf"    
-    notify-send -u low -i "$iDIR/ja.png" "$chosen_file" "Hyprland Animation Loaded"
-fi
-
-sleep 1
-"$SCRIPTSDIR/RefreshNoWaybar.sh"
+cp "$carpeta/$elegido.lua" "$destino"
+hyprctl reload
+notify-send -u low -i "$aviso" "$elegido" "Animación aplicada"

@@ -133,6 +133,7 @@ hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "M", hl.dsp.exec_cmd(os.getenv("
 hl.bind(mainMod .. " + " .. "W", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/UserScripts/WallpaperSelect.sh"))
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "W", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/UserScripts/WallpaperEffects.sh"))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "A", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/Animations.sh"))
 
 hl.bind("CTRL + ALT + W", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/UserScripts/WallpaperRandom.sh"))
 

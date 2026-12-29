@@ -61,6 +61,7 @@ GDK_BACKEND=$BACKEND yad \
 " CTRL O" "Alternar Opacidad Activada o Desactivada" "solo en la ventana activa" \
 " CTRL R" "Menú de temas rofi" "Elegir Temas via rofi" \
 " CTRL Shift R" "Menú de Temas Rofi v2" "Selector de Temas Modificado" \
+" Shift A" "Menú de Animaciones" "Elegir Animaciones via rofi" \
 " SHIFT G" "Modo de juego Activa/Desactiva todas las animaciones" "toggle" \
 " ALT E" "Emoticonos rofi" "Emoticono" \
 " H" "Abrir esta hoja de atajos" "" \
