@@ -89,15 +89,30 @@ hl.bind(mainMod .. " + " .. "CTRL" .. " + " .. "F", hl.dsp.window.fullscreen({ m
 
 hl.bind(mainMod .. " + " .. "SPACE", hl.dsp.window.float())
 
-hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "SPACE", hl.dsp.exec_cmd("hyprctl dispatch workspaceopt allfloat"))
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "SPACE", function()
+    local ventanas = hl.get_workspace_windows(hl.get_active_workspace())
+    local accion = "off"
+    for _, v in ipairs(ventanas) do
+        if not v.floating then accion = "on" end
+    end
+    for _, v in ipairs(ventanas) do
+        hl.dispatch(hl.dsp.window.float({ action = accion, window = "address:" .. v.address }))
+    end
+end)
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "Return", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/Dropterminal.sh " .. D.term))
 
 -- Zoom del escritorio
 
-hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "mouse_down", hl.dsp.exec_cmd("hyprctl keyword cursor:zoom_factor \"...\""))
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "mouse_down", function()
+    local zoom = hl.get_config("cursor.zoom_factor") * 1.25
+    hl.config({ cursor = { zoom_factor = math.max(1, zoom) } })
+end)
 
-hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "mouse_up", hl.dsp.exec_cmd("hyprctl keyword cursor:zoom_factor \"...\""))
+hl.bind(mainMod .. " + " .. "ALT" .. " + " .. "mouse_up", function()
+    local zoom = hl.get_config("cursor.zoom_factor") * 0.8
+    hl.config({ cursor = { zoom_factor = math.max(1, zoom) } })
+end)
 
 -- Waybar / Barra
 
@@ -146,7 +161,7 @@ hl.bind(mainMod .. " + " .. "CTRL" .. " + " .. "F12", hl.dsp.workspace.move({ mo
 
 --### SISTEMA ####
 
-hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("hyprctl dispatch exit 0"))
+hl.bind("CTRL + ALT + Delete", hl.dsp.exit())
 
 hl.bind(mainMod .. " + " .. "Q", hl.dsp.window.close())
 
@@ -178,7 +193,7 @@ hl.bind(mainMod .. " + " .. "P", hl.dsp.window.pseudo())
 
 -- Funciona en cualquier diseño
 
-hl.bind(mainMod .. " + " .. "M", hl.dsp.exec_cmd("hyprctl dispatch splitratio 0.3"))
+hl.bind(mainMod .. " + " .. "M", hl.dsp.layout("splitratio 0.3"))
 
 
 -- Inicializar diseño al arrancar
