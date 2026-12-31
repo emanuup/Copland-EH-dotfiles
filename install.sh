@@ -18,16 +18,21 @@ PAQUETES=(
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk xdg-user-dirs
   waybar rofi swaync wlogout awww wallust quickshell qt6-5compat qt6-svg
   # Terminal
-  kitty zsh fzf lsd yazi nano btop cava fastfetch
+  kitty zsh fzf lsd yazi nano
   # Herramientas que usan los scripts
   cliphist wl-clipboard grim slurp swappy yad jq imagemagick libnotify
   playerctl pamixer brightnessctl pavucontrol wireplumber pipewire-pulse
-  network-manager-applet blueman gnome-keyring python-pyquery
-  qalculate-gtk mpv mpv-mpris yt-dlp thunar nwg-look nwg-displays
+  network-manager-applet gnome-keyring python-pyquery
+  nwg-look
   stow git curl unzip xcur2png python
   # Fuentes
   ttf-jetbrains-mono ttf-jetbrains-mono-nerd ttf-fantasque-nerd
   ttf-fira-code ttf-victor-mono noto-fonts-emoji otf-font-awesome inter-font
+)
+
+# Solo se instalan si la persona lo pide
+OPCIONALES=(
+  btop cava fastfetch qalculate-gtk mpv mpv-mpris yt-dlp thunar blueman nwg-displays
 )
 
 paso() { printf '\n\033[1;36m==> %s\033[0m\n' "$1"; }
@@ -78,6 +83,10 @@ fi
 command -v pacman >/dev/null || { echo "Este instalador es para Arch y derivadas."; exit 1; }
 AUR="$(command -v paru || command -v yay || true)"
 [ -n "$AUR" ] || { echo "Instala paru o yay y vuelve a ejecutar."; exit 1; }
+
+if preguntar "¿Instalar extras (monitor del sistema, visualizador, música, Bluetooth...)?"; then
+  PAQUETES+=("${OPCIONALES[@]}")
+fi
 
 paso "Instalando paquetes"
 "$AUR" -Syu --needed "${PAQUETES[@]}"
