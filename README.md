@@ -244,6 +244,20 @@ Copland-EH-dotfiles/
 
 ---
 
+## ⭐ Star History
+
+<div align="center">
+  <a href="https://www.star-history.com/#emanuup/Copland-EH-dotfiles&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=emanuup/Copland-EH-dotfiles&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=emanuup/Copland-EH-dotfiles&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=emanuup/Copland-EH-dotfiles&type=Date" width="100%" />
+    </picture>
+  </a>
+</div>
+
+---
+
 ## 📄 License
 
 Licensed under **GPL-3.0** — see [LICENSE](LICENSE) for details. Third-party components retain their respective licenses.
